@@ -48,8 +48,8 @@ That single sentence leaves real ambiguity for the grill to resolve:
 
 - What actually triggers a notification? (a due date? manual reminder? task
   left incomplete after N days?)
-- Does a task need a "due date" field at all yet — it doesn't exist in the
-  current `Task` type
+- The `Task` type has an optional `dueDate`, shown on the task row — but
+  nothing reads it to trigger a reminder yet
 - Where does a reminder live — is it part of the `Task` model, or a separate
   concept entirely?
 - Local device notifications only, or does this imply a backend later?
