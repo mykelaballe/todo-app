@@ -13,9 +13,16 @@ export default function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
     <View style={styles.row}>
       <TouchableOpacity style={styles.checkboxArea} onPress={() => onToggle(task.id)}>
         <View style={[styles.checkbox, task.completed && styles.checkboxChecked]} />
-        <Text style={[styles.title, task.completed && styles.titleCompleted]}>
-          {task.title}
-        </Text>
+        <View>
+          <Text style={[styles.title, task.completed && styles.titleCompleted]}>
+            {task.title}
+          </Text>
+          {task.dueDate && (
+            <Text style={styles.dueDate}>
+              Due {new Date(task.dueDate).toLocaleDateString()}
+            </Text>
+          )}
+        </View>
       </TouchableOpacity>
       <TouchableOpacity onPress={() => onDelete(task.id)}>
         <Text style={styles.deleteText}>Delete</Text>
@@ -57,6 +64,10 @@ const styles = StyleSheet.create({
   titleCompleted: {
     textDecorationLine: "line-through",
     color: "#9a9a9a",
+  },
+  dueDate: {
+    fontSize: 12,
+    color: "#6b7280",
   },
   deleteText: {
     color: "#dc2626",
