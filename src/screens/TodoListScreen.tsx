@@ -12,7 +12,6 @@ export default function TodoListScreen() {
 
   useEffect(() => {
     loadTasks().then((stored) => {
-      console.log("[TodoListScreen] loaded tasks", stored);
       setTasks(stored);
       setLoaded(true);
     });
